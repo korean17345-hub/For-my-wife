@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Dipti ji ❤️</title>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22red%22><path d=%22M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 
+5 4 6.5 4c1.74 0 3.41 1.01 
+4.13 2.44h1.75C13.09 5.01 14.76 4 
+16.5 4 19.5 4 22 6.5 22 
+8.5c0 3.78-3.4 6.86-8.55 
+11.54L12 21.35z"/></svg>">
+
+<style>
+
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial, sans-serif;
+overflow:hidden;
+text-align:center;
+}
+
+/* screen system */
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+opacity:0;
+transition:1s;
+}
+
+.active{
+opacity:1;
+}
+
+/* button */
+
+button{
+padding:14px 34px;
+font-size:20px;
+border:none;
+border-radius:40px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+box-shadow:0 0 30px #ff2e63;
+transition:0.3s;
+margin-top:20px;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* heart */
+
+.heart{
+font-size:100px;
+cursor:pointer;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.25);}
+100%{transform:scale(1);}
+}
+
+/* countdown */
+
+#count{
+font-size:90px;
+color:#ff2e63;
+margin-top:20px;
+}
+
+/* final message */
+
+#final{
+font-size:28px;
+opacity:0;
+transition:3s;
+max-width:90%;
+line-height:1.6;
+}
+
+/* last line */
+
+#lastLine{
+font-size:34px;
+opacity:0;
+margin-top:30px;
+color:#ff2e63;
+transition:2s;
+}
+
+/* floating hearts */
+
+.floating{
+position:absolute;
+color:#ff2e63;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Screen 1 -->
+
+<div id="s1" class="screen active">
+
+<h1>Dipti ji ❤️</h1>
+
+<p>I made something only for you</p>
+
+<button onclick="nextScreen(2)">Enter</button>
+
+</div>
+
+
+<!-- Screen 2 -->
+
+<div id="s2" class="screen">
+
+<div class="heart" onclick="startCountdown()">❤️</div>
+
+<p>Touch the heart</p>
+
+</div>
+
+
+<!-- Screen 3 Countdown -->
+
+<div id="s3" class="screen">
+
+<p>Unlocking something special...</p>
+
+<div id="count">5</div>
+
+</div>
+
+
+<!-- Screen 4 Final -->
+
+<div id="s4" class="screen">
+
+<div id="final">
+
+Dipti ji ❤️<br><br>
+
+I want to say I am truly sorry.<br><br>
+
+I never meant to hurt you.<br><br>
+
+You are not just special...<br><br>
+
+You are the reason behind my smile.<br><br>
+
+You make my world better just by existing.<br><br>
+
+This is only for you, Dipti ji ✨<br><br>
+
+You mean more to me than words can explain.<br><br>
+
+And you will always be precious to me ❤️
+
+</div>
+
+<button onclick="showLastLine()">One more thing...</button>
+
+<div id="lastLine">
+
+I will always choose you ❤️
+
+</div>
+
+</div>
+
+
+<!-- Romantic music -->
+
+<audio autoplay loop>
+
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+
+</audio>
+
+
+<script>
+
+/* change screen */
+
+function nextScreen(num){
+
+document.querySelectorAll(".screen").forEach(e=>e.classList.remove("active"));
+
+document.getElementById("s"+num).classList.add("active");
+
+}
+
+
+/* countdown */
+
+function startCountdown(){
+
+nextScreen(3);
+
+let num=5;
+
+document.getElementById("count").innerText=num;
+
+let interval=setInterval(()=>{
+
+num--;
+
+document.getElementById("count").innerText=num;
+
+if(num<=0){
+
+clearInterval(interval);
+
+nextScreen(4);
+
+document.getElementById("final").style.opacity="1";
+
+startHearts();
+
+}
+
+},1000);
+
+}
+
+
+/* floating hearts */
+
+function startHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="floating";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*30+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},300);
+
+}
+
+
+/* final line */
+
+function showLastLine(){
+
+document.getElementById("lastLine").style.opacity="1";
+
+}
+
+</script>
+
+</body>
+  </html>
